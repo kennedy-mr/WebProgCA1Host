@@ -12,10 +12,12 @@ export class Search {
 
   protected title: string = '';
 
-  movies=inject(MovieapiService);
+ // movieService=inject(MovieapiService);
 
   protected getMovie() {
-    this.movies.getMovie(this.title);
+        console.log(this.title);
+
+    //this.movieService.getMovie(this.title);
     this.title='';
   }
 

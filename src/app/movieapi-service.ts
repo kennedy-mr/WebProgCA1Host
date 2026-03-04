@@ -19,6 +19,7 @@ export class MovieapiService {
   getMovie(title:string) {
 
     const url = this._baseUrl + "?t=" + title + "&apikey=" + this._apikey;
+    console.log(url);
 
     this._http.get<MovieDetails>(url)
       .pipe(take(1))
