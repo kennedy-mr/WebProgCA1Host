@@ -18,6 +18,10 @@ export const routes: Routes = [
     {
         path: 'results',
         component: Results,
+    },
+    {
+        path: '**',
+        redirectTo: ''
     }
 ];
 
