@@ -6,7 +6,7 @@ import { MovieapiService } from '../movieapi-service';
   selector: 'app-search',
   imports: [FormsModule],
   templateUrl: './search.html',
-  styleUrl: './search.css',
+  standalone: true,
 })
 export class Search {
 

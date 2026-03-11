@@ -1,10 +1,10 @@
 <h1>Hello, {{ title() }}</h1>
+
 <nav>
-      <ul>
-            <li><a routerlink="/about" routerlinkactive="active">About</a></li>
-            <li><a routerlink="/results" routerlinkactive="active">Results</a></li>
-      </ul>
+    <a routerLink="/" routerLinkActive="active">Home</a>
+    <a routerLink="/about">About</a>
 </nav>
-<app-search></app-search>
-<app-details></app-details>
+
+<h1>Movie Finder, {{ title() }}</h1>
+
 <router-outlet />
