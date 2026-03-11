@@ -1,0 +1,8 @@
+@for (movieData of movieService.movies(); track movieData;) {
+    <div>
+        {{movieData.Title}}
+        {{movieData.Year}}
+        {{movieData.imdbID}}
+        <a [routerLink]="['/movie', movieData.imdbID]">View Details</a>
+    </div>
+}

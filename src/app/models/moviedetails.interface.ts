@@ -10,3 +10,18 @@ export interface MovieDetails {
     Response: string;
     Error?: string;
 }
+
+export interface SearchResults {
+    Search: MovieDetails[];
+    totalResults?: string;
+    Response: string;
+    Error?: string;
+}
+
+export interface MovieResults {
+    Title: string;
+    Year: string;
+    imdbID: string;
+    Type: string;
+    Poster: string;
+}
