@@ -1,5 +1,10 @@
-
-      <h1>Hello, {{ title() }}</h1>
+<h1>Hello, {{ title() }}</h1>
+<nav>
+      <ul>
+            <li><a routerlink="/about" routerlinkactive="active">About</a></li>
+            <li><a routerlink="/results" routerlinkactive="active">Results</a></li>
+      </ul>
+</nav>
 <app-search></app-search>
 <app-details></app-details>
 <router-outlet />
