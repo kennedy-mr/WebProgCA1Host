@@ -4,6 +4,9 @@ export interface MovieDetails {
     Year?: string;
     Director?: string;
     Poster?: string;
+    Genre?: string;
+    Plot?: string;
+    Ratings?: { Source: string; Value: string }[];
     Response: string;
     Error?: string;
 }

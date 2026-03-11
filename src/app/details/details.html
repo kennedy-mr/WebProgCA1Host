@@ -6,6 +6,9 @@
             <h2>{{ movieData.Title }}</h2>
             <p>{{ movieData.Year }}</p>
             <img src="{{ movieData.Poster }}" alt="{{ movieData.Title }} poster">
+            <p>{{ movieData.Genre }}</p>
+            <p>{{ movieData.Plot }}</p>
+            <p>{{ movieData.Ratings?.[0]?.Value }}</p>
         </div>
     } @else {
         <div>
