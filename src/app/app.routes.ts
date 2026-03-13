@@ -7,11 +7,7 @@ import { Details } from './details/details';
 export const routes: Routes = [
     { path: '', component: Home },
     { path: 'about', component: About },
-    { path: 'movie/:id', component: Details },
-    {
-        path: '**',
-        redirectTo: ''
-    }
+    { path: 'movie/:id', component: Details }
 ];
 
 

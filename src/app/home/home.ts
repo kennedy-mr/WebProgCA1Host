@@ -1,13 +1,15 @@
 import { Component } from '@angular/core';
-import { Search } from  '../search/search';
-import { Details } from '../details/details';
+import { Results } from '../results/results';
+import { Search } from '../search/search';
 
 @Component({
   selector: 'app-home',
-  imports: [Search, Details],
+  imports: [Results, Search],
   templateUrl: './home.html',
   standalone: true,
 
 })
  
-export class Home {}
+export class Home {
+
+}
