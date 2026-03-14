@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { MovieapiService } from '../movieapi-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Location } from '@angular/common';
 
 
 @Component({
@@ -20,6 +21,12 @@ export class Details {
         this.movieService.getMovie(id);
       }
     });
+  }
+
+  constructor(private location: Location) { }
+
+  backClicked() {
+    this.location.back();
   }
 }
   
