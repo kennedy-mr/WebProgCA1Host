@@ -16,6 +16,14 @@ export class MovieapiService {
   private _baseUrl = "http://www.omdbapi.com/";
   private _apikey = "28c9a45c";
 
+  getMovie(id:string) {
+    const url = this._baseUrl + "?i=" + id + "&apikey=" + this._apikey;
+    this._http.get<MovieDetails>(url)
+      .pipe(take(1))
+      .subscribe(data => {
+        this.movie.set(data);
+      });
+  }
 
   getMovies(title:string) {
 
@@ -27,9 +35,7 @@ export class MovieapiService {
           this.movies.set(data.Search);
         } else {
           this.movies.set([]);
-          console.warn('No movies found or invalid response:', data);
         }
-        console.log(this.movies());
       });
   }
 }

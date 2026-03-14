@@ -1,14 +1,25 @@
 import { Component, inject } from '@angular/core';
 import { MovieapiService } from '../movieapi-service';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+
 
 @Component({
   selector: 'app-details',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './details.html',
   styleUrl: './details.css',
 })
 export class Details {
+  movieService = inject(MovieapiService);
+  route = inject(ActivatedRoute);
 
-  movieService=inject(MovieapiService);
-
+  ngOnInit() {
+    this.route.paramMap.subscribe(params => {
+      const id = params.get('id');
+      if (id) {
+        this.movieService.getMovie(id);
+      }
+    });
+  }
 }
+  
