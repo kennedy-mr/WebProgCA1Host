@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { MovieapiService } from '../movieapi-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Location } from '@angular/common';
@@ -13,14 +13,11 @@ import { Location } from '@angular/common';
 export class Details {
   movieService = inject(MovieapiService);
   route = inject(ActivatedRoute);
-
+  
+  protected id = input.required<string>();
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
-      const id = params.get('id');
-      if (id) {
-        this.movieService.getMovie(id);
-      }
-    });
+  let movieID=this.id();
+  this.movieService.getMovie(movieID);
   }
 
   constructor(private location: Location) { }
