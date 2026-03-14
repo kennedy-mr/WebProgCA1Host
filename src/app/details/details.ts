@@ -1,12 +1,12 @@
 import { Component, inject, input } from '@angular/core';
 import { MovieapiService } from '../movieapi-service';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 
 
 @Component({
   selector: 'app-details',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './details.html',
   styleUrl: './details.css',
 })

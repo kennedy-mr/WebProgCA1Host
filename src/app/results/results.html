@@ -1,9 +1,30 @@
-@for (movieData of movieService.movies(); track movieData;) {
-    <div>
-        <h2>{{ movieData.Title }}</h2>
-        <p>{{ movieData.Year }}</p>
-        <img src="{{ movieData.Poster }}" alt="{{ movieData.Title }} poster">
-        <p>{{ movieData.imdbID }}</p>
-        <a [routerLink]="['/movie', movieData.imdbID]">View Details</a>
-    </div>
+@if (movieService.movies().length > 0) {
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @for (movieData of movieService.movies(); track movieData;) {
+                    <div class="col">
+                    <div class="card">
+                    <img src="{{ movieData.Poster }}" alt="{{ movieData.Title }} poster">
+                    <div class="card-body">
+                    <h2 class="card-title">{{ movieData.Title }} ({{ movieData.Year }})</h2>
+                    </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary"><a [routerLink]="['/movie', movieData.imdbID]">View Details</a></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>        
+        }
+        </div>
+               
+    <div class="pagination-controls">
+        <button (click)="previousPage()" [class.disabled]="movieService.currentPage() === 1" class="btn btn-primary">Previous</button>
+        <span>Page {{ movieService.currentPage() }} of {{ movieService.maxPages() || 1 }}</span>
+        <button (click)="nextPage()" [class.disabled]="movieService.currentPage() === movieService.maxPages()" class="btn btn-primary">Next</button>
+    </div> 
+} 
+@else {
+    <div>No results found.</div>
 }
