@@ -12,7 +12,7 @@ export interface MovieDetails {
 }
 
 export interface SearchResults {
-    Search: MovieDetails[];
+    Search: MovieResults[];
     totalResults?: string;
     Response: string;
     Error?: string;

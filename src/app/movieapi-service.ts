@@ -17,14 +17,19 @@ export class MovieapiService {
   private _apikey = "28c9a45c";
 
 
-  getMovie(title:string) {
+  getMovies(title:string) {
 
-    const url = this._baseUrl + "?t=" + title + "&apikey=" + this._apikey;
+    const url = this._baseUrl + "?s=" + title + "&apikey=" + this._apikey;
     this._http.get<SearchResults>(url)
       .pipe(take(1))
       .subscribe(data => {
-        this.movie.set(data.Search[0]);
-        console.log(this.movie());
+        if (data && data.Response === 'True' && Array.isArray(data.Search)) {
+          this.movies.set(data.Search);
+        } else {
+          this.movies.set([]);
+          console.warn('No movies found or invalid response:', data);
+        }
+        console.log(this.movies());
       });
   }
 }

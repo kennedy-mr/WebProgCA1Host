@@ -14,7 +14,7 @@ export class Search {
 
  movieService=inject(MovieapiService);
 
-  protected getMovie() {
+  protected getMovies() {
     console.log(this.title);
     this.movieService.getMovies(this.title);
     this.title='';

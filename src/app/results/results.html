@@ -1,8 +1,9 @@
 @for (movieData of movieService.movies(); track movieData;) {
     <div>
-        {{movieData.Title}}
-        {{movieData.Year}}
-        {{movieData.imdbID}}
+        <h2>{{ movieData.Title }}</h2>
+        <p>{{ movieData.Year }}</p>
+        <img src="{{ movieData.Poster }}" alt="{{ movieData.Title }} poster">
+        <p>{{ movieData.imdbID }}</p>
         <a [routerLink]="['/movie', movieData.imdbID]">View Details</a>
     </div>
 }
