@@ -1,10 +1,9 @@
 <div class="row">
     <div class="col-sm-4">
-        <form (ngSubmit)="getMovie()">
-            <div class="mb-3">
-                <label for="title" class="form-label">Title</label>
-                <input type="text" class="form-control" id="title" [(ngModel)]="title" name="title">
-                <button type="submit">submit</button>                 
+        <form (ngSubmit)="getMovies()">
+            <div class="d-flex flex-column mb-3" role="search">
+                <input type="search" class="form-control me-2" id="title" [(ngModel)]="title" name="title" placeholder="Search Movies">
+                <button class="btn btn-outline-primary" type="submit">Search</button>                 
             </div>
             
         </form>
